@@ -1,6 +1,8 @@
-# KanbanTabs TUI
+# KanbanTabs TUI (Python)
 
-Ein leichtgewichtiges, dateibasiertes Kanban-Board für das Terminal — vollständig in Python geschrieben mit [Textual](https://github.com/Textualize/textual).
+Ein leichtgewichtiges, dateibasiertes Kanban-Board für das Terminal, vollständig in Python geschrieben mit [Textual](https://github.com/Textualize/textual). Das Board liegt als JSON-Datei in `~/.kanbantabs`.
+
+Die Kommandozeilen-Variante in Go heißt [kanbantabs](https://github.com/wlanboy/kanbantabs) und liest und schreibt dieselbe Datei.
 
 
 ```
