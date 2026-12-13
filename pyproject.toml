@@ -9,11 +9,40 @@ dependencies = [
 ]
 
 [project.scripts]
-kanbantabs = "main:main"
+kanbantabs = "kanban:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Das Paket liegt direkt im Root (kanban/), nicht unter src/.
+module-root = ""
 
 [dependency-groups]
 dev = [
     "pyright>=1.1.414",
+    "pytest>=9.2.0",
     "ruff>=0.17.7",
     "textual-dev>=1.8.0",
 ]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "BLE", "RUF"]
+ignore = [
+    "E221",  # Spaltenausrichtung bei Zuweisungen (model.py, store.py) ist gewollt
+    "E241",  # Spaltenausrichtung in Binding-Tabellen und Dict-Literalen ist gewollt
+    "RUF001",  # Gedankenstrich in UI-Texten ("2–20 Zeichen") ist typografisch gewollt
+    "SIM300",  # Fehlalarm: hält card.ID wegen der Großschreibung (Go-kompatibles JSON) für eine Konstante
+]
+
+[tool.pyright]
+include = ["kanban", "tests", "main.py"]
+pythonVersion = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
