@@ -25,11 +25,11 @@ Die Kommandozeilen-Variante in Go heißt [kanbantabs](https://github.com/wlanboy
 
 - **Board-Ansicht** — alle Lanes und Cards in farbigen Spalten, immer sichtbar
 - **Tastatur-Navigation** — Vim-Bindings (`j`/`k`, `h`/`l`) und Pfeiltasten
-- **Card-Operationen** — anlegen, löschen, umbenennen, Priorität setzen, verschieben
+- **Card-Operationen** — anlegen, archivieren, umbenennen, Beschreibung und Fälligkeit setzen, Priorität setzen, verschieben
 - **Lane-Operationen** — anlegen, löschen
 - **Freies Verschieben** — Card direkt in beliebige Lane per Modal
 - **Prioritäten** — LOW / MEDIUM `●` / HIGH `●●` mit Farbindikator
-- **Undo** — bis zu 20 Schritte rückgängig
+- **Undo** — bis zu 20 Schritte rückgängig, auch das Archivieren
 - **Suche** — Filter über alle Card-Namen in Echtzeit
 - **Hilfe-Overlay** — vollständige Tastatur-Referenz per `?`
 - **Persistenz** — automatisches Speichern nach jeder Aktion in `~/.kanbantabs` (JSON)
@@ -40,21 +40,21 @@ Die Kommandozeilen-Variante in Go heißt [kanbantabs](https://github.com/wlanboy
 ## Voraussetzungen
 
 - Python 3.12+
-- [uv](https://docs.astral.sh/uv/) (empfohlen) oder pip
+- [uv](https://docs.astral.sh/uv/)
 
 ---
 
 ## Starten
 
 ```bash
-# Mit uv
-uv run python main.py
+# Aus dem Repo
+uv run main.py
 
-# Mit aktiviertem venv
-python main.py
+# Als Kommando kanbantabs installieren
+uv tool install .
 
 # Mit Live-Reload (Entwicklung)
-uv run textual run --dev main.py
+uv run textual run --dev kanban.app:KanbanApp
 ```
 
 ---
@@ -104,8 +104,8 @@ Bewege den Fokus mit der Tastatur durch das Board:
 
 | Taste | Aktion |
 |-------|--------|
-| `j` / `↓` | Card nach unten |
-| `k` / `↑` | Card nach oben |
+| `j` | Nächste Card fokussieren |
+| `k` | Vorherige Card fokussieren |
 | `Tab` | Nächste Lane |
 | `Shift+Tab` | Vorherige Lane |
 
@@ -123,14 +123,19 @@ Fokussiere eine Card (Navigation s. o.) und nutze dann:
 | `←` / `h` | Card in vorherige Lane verschieben |
 | `m` | Card in beliebige Lane verschieben (Modal) |
 | `r` | Card umbenennen |
+| `↑` / `↓` | Card innerhalb der Lane nach oben/unten schieben |
+| `o` | Beschreibung bearbeiten (`Ctrl+S` speichert) |
+| `f` | Fälligkeitsdatum setzen (`JJJJ-MM-TT`) |
 | `s` | Priorität zyklisch wechseln (LOW → MEDIUM → HIGH → LOW) |
-| `d` | Card löschen (mit Bestätigung) |
+| `d` | Card archivieren (mit Bestätigung) |
 
-> **Hinweis:** Wird eine Card aus der letzten Lane mit `→` verschoben, wird sie gelöscht — das entspricht dem Abschluss einer Aufgabe.
+In der letzten Lane bewirkt `→` nichts, in der ersten Lane `←` ebenso. Erledigte Cards archivierst du mit `d`. Das Archiv öffnest du über `p`, von dort lässt sich eine Card als Vorlage für eine neue kopieren.
 
 ---
 
 ### Lanes verwalten
+
+Lanes lassen sich nur im Bearbeiten-Modus ändern. `e` schaltet ihn ein und aus, die Statusleiste zeigt den aktuellen Modus.
 
 | Taste | Aktion |
 |-------|--------|
@@ -148,7 +153,7 @@ Drücke `/` um die Suchleiste zu öffnen. Das Board filtert sofort während der 
 
 ### Undo
 
-Jede Aktion (Anlegen, Löschen, Verschieben, Umbenennen, Priorität ändern) kann mit `u` rückgängig gemacht werden. Der Stack hält bis zu 20 Schritte.
+Jede Änderung am Board kann mit `u` rückgängig gemacht werden, auch das Archivieren einer Card. Der Stack hält bis zu 20 Schritte und wird beim Projektwechsel geleert.
 
 ---
 
@@ -180,20 +185,29 @@ Alle Daten werden automatisch in `~/.kanbantabs` gespeichert — eine einzelne J
 
 Die Datei ist vollständig kompatibel mit der Go-CLI-Version `kanbantabs` — beide Tools können dieselbe Datei lesen und schreiben.
 
+Archivierte Cards liegen in `~/.kanbantabs_archive`, die Projektliste in `~/.kanbantabs_projects`.
+
+Die App schreibt jede Datei zuerst unter einem temporären Namen und benennt sie danach um. Bricht das Schreiben ab, bleibt die alte Datei unverändert. Ist eine der Dateien beim Start nicht lesbar, zeigt die App eine Fehlermeldung und speichert nichts, damit die Datei nicht mit einem leeren Board überschrieben wird.
+
 ---
 
 ## Entwicklung
 
 ```bash
 # Abhängigkeiten inkl. Dev-Tools installieren
-uv sync --group dev
+uv sync
 
 # App mit Live-Reload und DOM-Inspector
-uv run textual run --dev main.py
+uv run textual run --dev kanban.app:KanbanApp
 
 # Linting
 uv run ruff check .
 
 # Typprüfung
-uv run pyright .
+uv run pyright
+
+# Tests
+uv run pytest
 ```
+
+Der Code liegt im Paket `kanban/`: `model.py` (Datenklassen), `store.py` (Lesen und Schreiben der JSON-Dateien), `actions.py` (Board-Operationen ohne UI), `screens/` (Dialoge und Hauptansicht) und `widgets/` (Board, Lane, Card, Statusleiste). `main.py` im Root ist nur der Einstieg für `uv run main.py`.
