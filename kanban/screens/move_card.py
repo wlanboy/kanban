@@ -1,8 +1,9 @@
 from textual.app import ComposeResult
+from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
-from textual.widgets import Button, Label, RadioSet, RadioButton
-from textual.containers import Vertical, Horizontal
-from model import Workspace, Card
+from textual.widgets import Button, Label, RadioButton, RadioSet
+
+from model import Card, Workspace
 
 
 class MoveCardScreen(ModalScreen[int | None]):

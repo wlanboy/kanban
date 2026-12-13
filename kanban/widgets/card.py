@@ -1,9 +1,12 @@
 from datetime import date
+from typing import ClassVar
+
 from textual.app import ComposeResult
+from textual.containers import Horizontal
 from textual.reactive import reactive
 from textual.widget import Widget
 from textual.widgets import Label
-from textual.containers import Horizontal
+
 from model import Card, Severity
 
 SEVERITY_INDICATOR: dict[Severity, tuple[str, str]] = {
@@ -33,7 +36,7 @@ def _due_badge(due_date: str) -> tuple[str, str] | None:
 
 
 class CardWidget(Widget):
-    COMPONENT_CLASSES = {
+    COMPONENT_CLASSES: ClassVar[set[str]] = {
         "card-id", "card-name", "card-desc-indicator",
         "severity-low", "severity-medium", "severity-high",
         "due-ok", "due-warn", "due-over",

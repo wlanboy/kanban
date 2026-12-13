@@ -1,13 +1,19 @@
+from collections.abc import Callable
+from typing import Any, ClassVar
+
 from textual.app import App
-from screens.main_screen import MainScreen
+from textual.binding import BindingType
+from textual.screen import Screen
+
 from screens.help_screen import HelpScreen
+from screens.main_screen import MainScreen
 
 
 class KanbanApp(App):
     TITLE = "KanbanTabs"
     CSS_PATH = "app.tcss"
-    SCREENS = {"help": HelpScreen}
-    BINDINGS = [
+    SCREENS: ClassVar[dict[str, Callable[[], Screen[Any]]]] = {"help": HelpScreen}
+    BINDINGS: ClassVar[list[BindingType]] = [
         ("q", "quit", "Beenden"),
         ("question_mark", "push_screen('help')", "Hilfe"),
     ]

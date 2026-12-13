@@ -1,25 +1,29 @@
+from typing import ClassVar
+
 from textual.app import ComposeResult
+from textual.binding import Binding, BindingType
+from textual.reactive import reactive
 from textual.screen import ModalScreen, Screen
 from textual.widgets import Header, Input, Label
-from textual.binding import Binding
-from textual.reactive import reactive
-import store
+
 import actions
+import store
 from actions import UndoStack
 from model import Workspace
+from screens.add_card import AddCardScreen
+from screens.add_lane import AddLaneScreen
+from screens.confirm import ConfirmScreen
+from screens.edit_description import EditDescriptionScreen
+from screens.move_card import MoveCardScreen
+from screens.set_due_date import SetDueDateScreen
 from widgets.board import BoardView
 from widgets.card import CardWidget
 from widgets.lane import LaneWidget
 from widgets.statusbar import StatusBar
-from screens.add_card import AddCardScreen
-from screens.add_lane import AddLaneScreen
-from screens.confirm import ConfirmScreen
-from screens.move_card import MoveCardScreen
-from screens.edit_description import EditDescriptionScreen
-from screens.set_due_date import SetDueDateScreen
+
 
 class MainScreen(Screen):
-    BINDINGS = [
+    BINDINGS: ClassVar[list[BindingType]] = [
         Binding("e",         "toggle_edit",    "Bearbeiten",    show=False),
         Binding("n",         "add_card",        "Card anlegen"),
         Binding("u",         "undo",            "Undo"),
@@ -199,12 +203,15 @@ class MainScreen(Screen):
 
         class RenameScreen(ModalScreen[str | None]):  # type: ignore[misc]
             from textual.app import ComposeResult as _CR
-            from textual.widgets import Button as _Btn, Label as _Lbl, Input as _Inp
-            from textual.containers import Vertical as _V, Horizontal as _H
+            from textual.containers import Horizontal as _H
+            from textual.containers import Vertical as _V
+            from textual.widgets import Button as _Btn
+            from textual.widgets import Input as _Inp
+            from textual.widgets import Label as _Lbl
 
             def compose(self) -> ComposeResult:  # type: ignore[override]
-                from textual.widgets import Button, Label, Input
-                from textual.containers import Vertical, Horizontal
+                from textual.containers import Horizontal, Vertical
+                from textual.widgets import Button, Input, Label
                 with Vertical(classes="modal-container"):
                     yield Label("Card umbenennen", classes="modal-title")
                     yield Input(value=current_name, max_length=20, id="rename-input")
@@ -332,8 +339,8 @@ class MainScreen(Screen):
         self.call_after_refresh(do_focus)
 
     def action_switch_project(self) -> None:
-        from screens.switch_project import SwitchProjectScreen, ARCHIVE_SENTINEL
         from screens.archive_screen import ArchiveScreen
+        from screens.switch_project import ARCHIVE_SENTINEL, SwitchProjectScreen
 
         def on_result(result: str | None) -> None:
             if result is None:

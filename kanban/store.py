@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
-from model import Workspace, Lane, Card, Severity, ArchivedCard, ProjectEntry
+
+from model import ArchivedCard, Card, Lane, ProjectEntry, Severity, Workspace
 
 STORAGE_FILE   = Path.home() / ".kanbantabs"
 ARCHIVE_FILE   = Path.home() / ".kanbantabs_archive"
@@ -56,7 +57,7 @@ def load_from(path: str) -> Workspace:
         return Workspace()
     try:
         raw = json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError):
         return Workspace()
     return _parse_workspace(raw)
 
@@ -74,7 +75,7 @@ def load_projects() -> list[ProjectEntry]:
         return default
     try:
         raw = json.loads(PROJECTS_FILE.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError):
         return [ProjectEntry(name="Kanban", path=str(STORAGE_FILE))]
     return [ProjectEntry(name=e["name"], path=e["path"]) for e in raw]
 
@@ -90,7 +91,7 @@ def load_archive() -> list[ArchivedCard]:
         return []
     try:
         raw = json.loads(ARCHIVE_FILE.read_text(encoding="utf-8"))
-    except Exception:
+    except (OSError, ValueError):
         return []
     return [
         ArchivedCard(

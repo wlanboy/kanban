@@ -1,9 +1,10 @@
 from textual.app import ComposeResult
+from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
-from textual.widgets import Button, Input, Label, Select, RadioSet, RadioButton
+from textual.widgets import Button, Input, Label, RadioButton, RadioSet, Select
 from textual.widgets.select import NoSelection
-from textual.containers import Vertical, Horizontal
-from model import Workspace, Severity
+
+from model import Severity, Workspace
 
 
 class AddCardScreen(ModalScreen[tuple[int, str, Severity] | None]):

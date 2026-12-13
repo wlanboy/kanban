@@ -1,7 +1,8 @@
 from textual.app import ComposeResult
+from textual.containers import Horizontal
 from textual.widget import Widget
 from textual.widgets import Button
-from textual.containers import Horizontal
+
 from model import Workspace
 from widgets.card import CardWidget
 from widgets.lane import LaneWidget

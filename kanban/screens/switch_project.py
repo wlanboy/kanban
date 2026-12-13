@@ -2,9 +2,9 @@ import re
 from pathlib import Path
 
 from textual.app import ComposeResult
+from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import Button, Input, Label, ListItem, ListView, Static
-from textual.containers import Vertical, Horizontal
 
 import store
 from model import ProjectEntry, Workspace

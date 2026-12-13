@@ -1,6 +1,7 @@
 import uuid
 from copy import deepcopy
-from model import Workspace, Lane, Card, Severity, ArchivedCard
+
+from model import ArchivedCard, Card, Lane, Severity, Workspace
 
 
 class UndoStack:
