@@ -9,8 +9,8 @@ HELP_TEXT = """
 ## Navigation
 | Taste | Aktion |
 |---|---|
-| `j` / `↓` | Nächste Card fokussieren |
-| `k` / `↑` | Vorherige Card fokussieren |
+| `j` | Nächste Card fokussieren |
+| `k` | Vorherige Card fokussieren |
 | `Tab` | Nächste Lane |
 | `Shift+Tab` | Vorherige Lane |
 
@@ -18,19 +18,21 @@ HELP_TEXT = """
 | Taste | Aktion |
 |---|---|
 | `n` | Neue Card anlegen |
-| `d` | Fokussierte Card löschen |
+| `d` | Fokussierte Card archivieren |
 | `r` | Card umbenennen |
 | `o` | Beschreibung bearbeiten |
 | `s` | Priorität ändern |
+| `f` | Fälligkeitsdatum setzen |
 | `→` / `l` | Card in nächste Lane |
 | `←` / `h` | Card in vorherige Lane |
 | `↑` | Card in Lane nach oben |
 | `↓` | Card in Lane nach unten |
 | `m` | Card frei verschieben |
 
-## Lanes
+## Lanes (nur im Bearbeiten-Modus)
 | Taste | Aktion |
 |---|---|
+| `e` | Bearbeiten-Modus umschalten |
 | `a` | Neue Lane anlegen |
 | `D` | Fokussierte Lane löschen |
 
@@ -39,6 +41,7 @@ HELP_TEXT = """
 |---|---|
 | `u` | Undo |
 | `/` | Suche/Filter |
+| `p` | Projekt wechseln, Archiv öffnen |
 | `?` | Diese Hilfe |
 | `q` | Beenden |
 """

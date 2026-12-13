@@ -3,16 +3,14 @@ from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import Button, Label, ListItem, ListView, Static
 
-import store
-from model import ArchivedCard, Severity
+from kanban.model import ArchivedCard, Severity
 
 _SEV_ICON = {Severity.LOW: "○", Severity.MEDIUM: "◐", Severity.HIGH: "●"}
 
 
 class ArchiveScreen(ModalScreen[ArchivedCard | None]):
-    def __init__(self) -> None:
+    def __init__(self, archive: list[ArchivedCard]) -> None:
         super().__init__()
-        archive = store.load_archive()
         self._cards = sorted(archive, key=lambda c: c.ArchivedAt, reverse=True)
 
     def compose(self) -> ComposeResult:

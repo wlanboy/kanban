@@ -3,8 +3,8 @@ from textual.containers import Horizontal, Vertical
 from textual.widget import Widget
 from textual.widgets import Button, Label
 
-from model import Lane
-from widgets.card import CardWidget
+from kanban.model import Lane
+from kanban.widgets.card import CardWidget
 
 
 class LaneWidget(Widget):
@@ -23,9 +23,3 @@ class LaneWidget(Widget):
             for card in self.lane.Items:
                 yield CardWidget(card)
         yield Button("+ Card", classes="add-card-btn", id=f"add-card-{self.lane_index}")
-
-    def refresh_lane(self, lane: Lane, lane_index: int) -> None:
-        self.lane = lane
-        self.lane_index = lane_index
-        self.remove_children()
-        self.mount(*list(self.compose()))

@@ -3,9 +3,9 @@ from textual.containers import Horizontal
 from textual.widget import Widget
 from textual.widgets import Button
 
-from model import Workspace
-from widgets.card import CardWidget
-from widgets.lane import LaneWidget
+from kanban.model import Workspace
+from kanban.widgets.card import CardWidget
+from kanban.widgets.lane import LaneWidget
 
 
 class BoardView(Widget):
@@ -14,6 +14,7 @@ class BoardView(Widget):
     def __init__(self, workspace: Workspace) -> None:
         super().__init__()
         self.workspace = workspace
+        self._filter = ""
 
     def compose(self) -> ComposeResult:
         with Horizontal():
@@ -24,19 +25,28 @@ class BoardView(Widget):
     def set_edit_mode(self, edit_mode: bool) -> None:
         self.set_class(edit_mode, "edit-mode")
 
-    def refresh_board(self, workspace: Workspace) -> None:
+    async def refresh_board(self, workspace: Workspace, focus_card_id: int | None = None) -> None:
+        """Baut das Board neu auf und setzt Filter und Fokus erst, wenn die neuen Cards gemountet sind."""
         self.workspace = workspace
-        self.remove_children()
-        lanes = [LaneWidget(lane, lane_index=i) for i, lane in enumerate(workspace.Lanes)]
-        button = Button("+ Lane", id="add-lane-btn", classes="add-lane-column")
-        horizontal = Horizontal(*lanes, button)
-        self.mount(horizontal)
+        await self.recompose()
+        self._apply_filter()
+        if focus_card_id is not None:
+            self.focus_card(focus_card_id)
+
+    def focus_card(self, card_id: int) -> None:
+        for widget in self.query(CardWidget):
+            if widget.card.ID == card_id:
+                widget.focus()
+                return
 
     def filter_cards(self, query: str) -> None:
-        q = query.lower()
+        self._filter = query.lower()
+        self._apply_filter()
+
+    def _apply_filter(self) -> None:
+        q = self._filter
         for card_widget in self.query(CardWidget):
-            match = q == "" or q in card_widget.card.Name.lower()
-            card_widget.set_class(not match and q != "", "dimmed")
+            card_widget.set_class(bool(q) and q not in card_widget.card.Name.lower(), "dimmed")
 
     def focused_card_id(self) -> int | None:
         focused = self.app.focused

@@ -3,7 +3,7 @@ from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import Button, Label, TextArea
 
-from model import Card
+from kanban.model import Card
 
 
 class EditDescriptionScreen(ModalScreen[str | None]):

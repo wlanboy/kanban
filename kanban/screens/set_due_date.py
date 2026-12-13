@@ -5,7 +5,7 @@ from textual.containers import Vertical
 from textual.screen import ModalScreen
 from textual.widgets import Button, Input, Label
 
-from model import Card
+from kanban.model import Card
 
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 

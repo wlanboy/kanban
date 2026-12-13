@@ -6,8 +6,8 @@ from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import Button, Input, Label, ListItem, ListView, Static
 
-import store
-from model import ProjectEntry, Workspace
+from kanban import store
+from kanban.model import ProjectEntry, Workspace
 
 ARCHIVE_SENTINEL = "__archive__"
 
@@ -69,7 +69,7 @@ class SwitchProjectScreen(ModalScreen[str | None]):
                 with Horizontal(classes="modal-buttons"):
                     yield Button("Neu", id="new-project")
                     yield Button("Löschen", id="delete-project", variant="error")
-                
+
 
     def on_mount(self) -> None:
         lv = self.query_one("#project-list", ListView)

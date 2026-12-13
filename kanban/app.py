@@ -5,8 +5,8 @@ from textual.app import App
 from textual.binding import BindingType
 from textual.screen import Screen
 
-from screens.help_screen import HelpScreen
-from screens.main_screen import MainScreen
+from kanban.screens.help_screen import HelpScreen
+from kanban.screens.main_screen import MainScreen
 
 
 class KanbanApp(App):
@@ -25,6 +25,3 @@ class KanbanApp(App):
 def main() -> None:
     KanbanApp().run()
 
-
-if __name__ == "__main__":
-    main()

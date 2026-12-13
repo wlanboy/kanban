@@ -4,7 +4,7 @@ from textual.screen import ModalScreen
 from textual.widgets import Button, Input, Label, RadioButton, RadioSet, Select
 from textual.widgets.select import NoSelection
 
-from model import Severity, Workspace
+from kanban.model import Severity, Workspace
 
 
 class AddCardScreen(ModalScreen[tuple[int, str, Severity] | None]):
