@@ -1,0 +1,42 @@
+# KanbanTabs TUI
+
+> Dateibasiertes Kanban-Board für das Terminal, in Python mit Textual geschrieben, das seine Daten als JSON in `~/.kanbantabs` speichert.
+
+Das Board zeigt Lanes als Spalten und Cards mit Priorität, Beschreibung und Fälligkeitsdatum. Jede Aktion wird sofort gespeichert, bis zu 20 Schritte lassen sich rückgängig machen. Archivierte Cards liegen in `~/.kanbantabs_archive`, die Projektliste in `~/.kanbantabs_projects`. Die Datei ist kompatibel mit der Go-CLI [kanbantabs](https://github.com/wlanboy/kanbantabs), beide Tools lesen und schreiben dasselbe Format.
+
+Voraussetzungen sind Python 3.12 oder neuer und uv. Start aus dem Repo mit `uv run main.py`, als Kommando `kanbantabs` installiert mit `uv tool install .`. Für die Entwicklung mit Live-Reload dient `uv run textual run --dev kanban.app:KanbanApp`, Tests und Prüfungen laufen mit `uv run pytest`, `uv run ruff check .` und `uv run pyright`.
+
+## Befehle
+
+Tastenkürzel aus `kanban/app.py` und `kanban/screens/main_screen.py`:
+
+- `j` / `k`: nächste / vorherige Card fokussieren
+- `Tab` / `Shift+Tab`: Fokus auf das nächste / vorherige Element (Lane, Card, Button)
+- `n`: neue Card anlegen (Name, Ziel-Lane, Priorität)
+- `d`: fokussierte Card archivieren (mit Bestätigung)
+- `r`: Card umbenennen
+- `o`: Beschreibung bearbeiten, `Ctrl+S` speichert
+- `f`: Fälligkeitsdatum setzen (`JJJJ-MM-TT`)
+- `s`: Priorität zyklisch wechseln (LOW, MEDIUM, HIGH)
+- `→` / `l`, `←` / `h`: Card in die nächste / vorherige Lane
+- `↑` / `↓`: Card innerhalb der Lane nach oben / unten
+- `m`: Card in eine beliebige Lane verschieben (Modal)
+- `e`: Bearbeiten-Modus für Lanes ein- und ausschalten
+- `a`: neue Lane anlegen (nur im Bearbeiten-Modus)
+- `D`: fokussierte Lane löschen (nur im Bearbeiten-Modus, mit Bestätigung)
+- `u`: Undo
+- `/`: Suche über die Card-Namen, nicht passende Cards werden ausgegraut, `Enter` schließt
+- `p`: Projekt wechseln, anlegen oder löschen, Archiv öffnen (archivierte Card als Vorlage kopieren)
+- `?`: Hilfe-Overlay
+- `q`: Beenden
+
+## Dokumentation
+
+- [README](https://github.com/wlanboy/kanban/blob/main/README.md): Features, Start, Tutorial mit allen Tastenkürzeln, Datenformat der JSON-Dateien, Entwicklung
+
+## Optional
+
+- [help_screen.py](https://github.com/wlanboy/kanban/blob/main/kanban/screens/help_screen.py): Tastatur-Referenz, die in der App mit `?` erscheint
+- [main_screen.py](https://github.com/wlanboy/kanban/blob/main/kanban/screens/main_screen.py): Tastenbelegung und Aktionen der Hauptansicht
+- [store.py](https://github.com/wlanboy/kanban/blob/main/kanban/store.py): Lesen und atomares Schreiben der JSON-Dateien
+- [model.py](https://github.com/wlanboy/kanban/blob/main/kanban/model.py): Datenklassen für Board, Lane, Card und Archiv

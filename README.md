@@ -16,7 +16,7 @@ Die Kommandozeilen-Variante in Go heißt [kanbantabs](https://github.com/wlanboy
 │                     │                     │                     │
 │   [+ Card]          │   [+ Card]          │   [+ Card]          │
 └─────────────────────┴─────────────────────┴─────────────────────┘
-  n:Neu  d:Löschen  →:Weiter  m:Verschieben  r:Umbenennen  u:Undo  ?:Hilfe
+  n:Neu  d:Archivieren  →:Weiter  m:Verschieben  r:Umbenennen  u:Undo  ?:Hilfe
 ```
 
 ---
@@ -106,8 +106,8 @@ Bewege den Fokus mit der Tastatur durch das Board:
 |-------|--------|
 | `j` | Nächste Card fokussieren |
 | `k` | Vorherige Card fokussieren |
-| `Tab` | Nächste Lane |
-| `Shift+Tab` | Vorherige Lane |
+| `Tab` | Fokus auf das nächste Element (Lane, Card, `[+ Card]`-Button) |
+| `Shift+Tab` | Fokus auf das vorherige Element |
 
 Die aktuell fokussierte Card wird mit einem dicken blauen Rahmen hervorgehoben.
 
@@ -129,7 +129,7 @@ Fokussiere eine Card (Navigation s. o.) und nutze dann:
 | `s` | Priorität zyklisch wechseln (LOW → MEDIUM → HIGH → LOW) |
 | `d` | Card archivieren (mit Bestätigung) |
 
-In der letzten Lane bewirkt `→` nichts, in der ersten Lane `←` ebenso. Erledigte Cards archivierst du mit `d`. Das Archiv öffnest du über `p`, von dort lässt sich eine Card als Vorlage für eine neue kopieren.
+In der letzten Lane bewirkt `→` nichts, in der ersten Lane `←` ebenso. Erledigte Cards archivierst du mit `d`. Das Archiv ist ein Eintrag in der Projektliste, die `p` öffnet (siehe [Projekte und Archiv](#projekte-und-archiv)).
 
 ---
 
@@ -147,7 +147,7 @@ Lanes lassen sich nur im Bearbeiten-Modus ändern. `e` schaltet ihn ein und aus,
 
 ### Suche
 
-Drücke `/` um die Suchleiste zu öffnen. Das Board filtert sofort während der Eingabe — nicht passende Cards werden ausgegraut. Drücke `Escape` oder nochmals `/` um die Suche zu schließen.
+Drücke `/` um die Suchleiste zu öffnen. Das Board filtert sofort während der Eingabe, nicht passende Cards werden ausgegraut. `Enter` schließt die Suchleiste und hebt den Filter wieder auf. Liegt der Fokus nicht in der Suchleiste, schließt auch `/` sie.
 
 ---
 
@@ -157,9 +157,17 @@ Jede Änderung am Board kann mit `u` rückgängig gemacht werden, auch das Archi
 
 ---
 
+### Projekte und Archiv
+
+`p` öffnet die Projektliste. Dort wechselst du mit `Enter` oder `Öffnen` das Projekt, legst mit `Neu` ein Projekt an oder entfernst mit `Löschen` eines aus der Liste. Das aktuelle und das letzte verbliebene Projekt lassen sich nicht löschen.
+
+Der letzte Eintrag der Liste heißt `Archiv`. Er zeigt die archivierten Cards, und mit `Kopieren` übernimmst du eine davon als Vorlage für eine neue Card.
+
+---
+
 ### Hilfe
 
-Drücke `?` jederzeit für das vollständige Tastatur-Overlay. `Escape` schließt es wieder.
+Drücke `?` jederzeit für das vollständige Tastatur-Overlay. `Escape` schließt es wieder. `q` beendet die App.
 
 ---
 
